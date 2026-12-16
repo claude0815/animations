@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Implementationsdiagramm → Java in BlueJ</title>
     <style>
         :root {
@@ -281,6 +282,17 @@
             .assoc { grid-template-columns: 1fr; }
             .assoc-arrow { transform: rotate(90deg); height: 60px; }
         }
+        /* Rechtliches: dezent unter dem Inhalt, nicht fixiert, stört im Vollbild nicht */
+        .rechtliches {
+            max-width: 1000px;
+            margin: 28px auto 4px;
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #fff;
+        }
+        .rechtliches a { color: #fff; }
+        .rechtliches a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -573,6 +585,13 @@ public Person(... , Auto auto)
     </div>
 
 </div>
+
+<footer class="rechtliches">
+    <a href="../">Alle Animationen</a> ·
+    Privates, nicht kommerzielles Projekt ·
+    <a href="https://svscoding.de/impressum/" target="_blank" rel="noopener">Impressum</a> ·
+    <a href="https://svscoding.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+</footer>
 
 <script>
 "use strict";

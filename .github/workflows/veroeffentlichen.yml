@@ -1,0 +1,59 @@
+# Prüft die Seiten und veröffentlicht nur die Übersicht, robots.txt und die Ordner der Animationen
+# auf GitHub Pages (nicht scripts/ und die Dokumentation). Veröffentlicht wird nur der Stand auf main.
+name: Prüfen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: noindex, Links, fremde Server und robots.txt prüfen
+        run: node scripts/pruefen.mjs
+      - name: Nur die Seiten zusammenstellen
+        run: |
+          mkdir _site
+          for ordner in */; do
+            if [ "$ordner" != "_site/" ] && [ -f "${ordner}index.html" ]; then cp -r "$ordner" _site/; fi
+          done
+          cp index.html robots.txt _site/
+          ls -R _site
+      - name: Seite als Pages-Artefakt hochladen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          retention-days: 1
+
+  veroeffentlichen:
+    name: Veröffentlichen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: pruefen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
