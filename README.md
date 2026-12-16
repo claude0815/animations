@@ -35,3 +35,7 @@ die Ordner mit einer `index.html`.
 
 Eigenen Ordner mit `index.html` anlegen, `noindex` in den `<head>`, die Fußzeile aus einer der vorhandenen Animationen
 übernehmen und die Animation in die Übersicht eintragen. `node scripts/pruefen.mjs` meldet, was fehlt.
+
+## Lizenz
+
+MIT, siehe [`LICENSE`](LICENSE).
