@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Animationen für den Informatikunterricht</title>
+    <style>
+        :root {
+            --bg1: #667eea;
+            --bg2: #764ba2;
+            --card: #ffffff;
+            --text: #222;
+            --muted: #555;
+            --accent: #4f46e5;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .wrap { max-width: 900px; margin: 0 auto; }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin: 10px 0 8px;
+            font-size: 2rem;
+        }
+
+        .einleitung {
+            color: white;
+            text-align: center;
+            margin: 0 auto 28px;
+            max-width: 640px;
+            line-height: 1.5;
+        }
+
+        .liste {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 16px;
+        }
+
+        .liste a {
+            display: block;
+            background: var(--card);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 20px 22px;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-left: 6px solid var(--accent);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .liste a:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2); }
+        .liste a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+        .liste strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .liste span { color: var(--muted); line-height: 1.5; }
+
+        .tipp {
+            color: white;
+            text-align: center;
+            font-size: 0.95rem;
+            margin: 24px auto 0;
+            max-width: 640px;
+            line-height: 1.5;
+        }
+
+        kbd {
+            font-family: "Consolas", "Courier New", monospace;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+
+        /* Rechtliches: dezent unter dem Inhalt, nicht fixiert */
+        .rechtliches {
+            max-width: 900px;
+            margin: 28px auto 4px;
+            text-align: center;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #fff;
+        }
+        .rechtliches a { color: #fff; }
+        .rechtliches a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .liste a { transition: none; }
+            .liste a:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+<main class="wrap">
+
+    <h1>Animationen für den Informatikunterricht</h1>
+    <p class="einleitung">Drei Schritt-für-Schritt-Animationen für Tafel und Beamer. Sie laufen im Browser,
+        brauchen keine Anmeldung und speichern nichts.</p>
+
+    <ul class="liste">
+        <li>
+            <a href="bluej-implementationsdiagramm/">
+                <strong>Vom Implementationsdiagramm zur Java-Klasse</strong>
+                <span>Wie aus einem Implementationsdiagramm Schritt für Schritt eine Java-Klasse in BlueJ wird:
+                    Attribute, Konstruktor, Getter, Setter und Methoden, dazu Beziehungen zwischen Klassen und
+                    ein Spickzettel.</span>
+            </a>
+        </li>
+        <li>
+            <a href="ean13-pruefziffer/">
+                <strong>EAN-13 Prüfziffer</strong>
+                <span>Die Prüfziffer eines Strichcodes berechnen oder prüfen, mit den Gewichten 1 und 3
+                    und der Rechnung Schritt für Schritt.</span>
+            </a>
+        </li>
+        <li>
+            <a href="qr-code-animation/">
+                <strong>QR-Code Schritt für Schritt</strong>
+                <span>Ein Wort binär codieren und sehen, wie die Bits im QR-Code platziert werden, dazu
+                    der Aufbau eines QR-Codes.</span>
+            </a>
+        </li>
+    </ul>
+
+    <p class="tipp">Tipp für den Beamer: Vollbild mit <kbd>F11</kbd>,
+        am Mac mit <kbd>Ctrl</kbd>&nbsp;+&nbsp;<kbd>Cmd</kbd>&nbsp;+&nbsp;<kbd>F</kbd>.</p>
+
+</main>
+
+<footer class="rechtliches">
+    Privates, nicht kommerzielles Projekt ·
+    <a href="https://svscoding.de/impressum/">Impressum</a> ·
+    <a href="https://svscoding.de/datenschutz/">Datenschutz</a>
+</footer>
+
+</body>
+</html>
